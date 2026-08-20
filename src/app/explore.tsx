@@ -2,7 +2,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { Platform, ScrollView, StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabTwoScreen() {
@@ -27,17 +27,16 @@ export default function TabTwoScreen() {
   });
 
   return (
-    <ScrollView
-      style={[styles.scrollView, { backgroundColor: theme.background }]}
-      contentInset={insets}
-      contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
-
+    <ThemedView style={contentPlatformStyle}>
       <ThemedView style={styles.container}>
         <ThemedText type="title" style={styles.centerText}>
           Encontrar Objetos
         </ThemedText>
+        <ThemedView type="backgroundElement" style={styles.sectionsWrapper}>
+          
+        </ThemedView>
       </ThemedView>
-    </ScrollView>
+    </ThemedView>
   );
 }
 
@@ -61,6 +60,7 @@ const styles = StyleSheet.create({
   },
   centerText: {
     textAlign: 'center',
+    fontSize: 24,
   },
   pressed: {
     opacity: 0.7,
@@ -78,6 +78,10 @@ const styles = StyleSheet.create({
     gap: Spacing.five,
     paddingHorizontal: Spacing.four,
     paddingTop: Spacing.three,
+    marginHorizontal: Spacing.four,
+    marginTop: Spacing.four,
+    height: 650,
+    borderRadius: Spacing.five,
   },
   collapsibleContent: {
     alignItems: 'center',
